@@ -24,7 +24,19 @@ try {
 
 export { db };
 
-const STORAGE_KEY = "podcast_cancer_board_state";
+const STORAGE_KEY = "podcast_cancer_board_state_v4";
+
+const isLocalPreview = typeof window !== 'undefined' && (
+  window.location.hostname === 'localhost' ||
+  window.location.hostname === '127.0.0.1' ||
+  window.location.port === '5173' ||
+  window.location.port === '3000' ||
+  window.location.hostname.startsWith('192.168.') ||
+  window.location.hostname.startsWith('10.') ||
+  window.location.hostname.startsWith('172.') ||
+  window.location.hostname.startsWith('100.') ||
+  window.location.search.includes('preview=local')
+);
 
 export const saveBoardState = async (state: BoardState): Promise<void> => {
   const normalized = normalizeBoardState(state);
@@ -38,6 +50,12 @@ export const saveBoardState = async (state: BoardState): Promise<void> => {
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanPayload));
   window.dispatchEvent(new CustomEvent("board_state_updated", { detail: cleanPayload }));
+
+  // Si estamos en entorno local de pruebas, NO tocamos Firebase de producción
+  if (isLocalPreview && !window.location.search.includes('publish_live=true')) {
+    console.log("[PREVIEW LOCAL] Guardado exitoso únicamente en memoria local. Producción intacta.");
+    return;
+  }
 
   let savedSuccessfully = false;
 
@@ -76,16 +94,31 @@ export const saveBoardState = async (state: BoardState): Promise<void> => {
 };
 
 export const subscribeBoardState = (callback: (state: BoardState) => void): (() => void) => {
-  const localSaved = localStorage.getItem(STORAGE_KEY);
-  if (localSaved) {
+  if (typeof window !== 'undefined') {
     try {
-      const parsed = JSON.parse(localSaved);
-      callback(normalizeBoardState(parsed));
-    } catch {
-      callback(DEFAULT_BOARD_STATE);
+      localStorage.removeItem("podcast_cancer_board_state");
+      localStorage.removeItem("podcast_cancer_board_state_v2");
+      localStorage.removeItem("podcast_cancer_board_state_v3");
+    } catch (e) {
+      // Ignorar errores de localStorage restringido
     }
+  }
+
+  if (isLocalPreview && !window.location.search.includes('use_saved=true')) {
+    localStorage.removeItem(STORAGE_KEY);
+    callback(normalizeBoardState(DEFAULT_BOARD_STATE));
   } else {
-    callback(DEFAULT_BOARD_STATE);
+    const localSaved = localStorage.getItem(STORAGE_KEY);
+    if (localSaved) {
+      try {
+        const parsed = JSON.parse(localSaved);
+        callback(normalizeBoardState(parsed));
+      } catch {
+        callback(normalizeBoardState(DEFAULT_BOARD_STATE));
+      }
+    } else {
+      callback(normalizeBoardState(DEFAULT_BOARD_STATE));
+    }
   }
 
   const handleStorage = (e: StorageEvent) => {
@@ -109,7 +142,8 @@ export const subscribeBoardState = (callback: (state: BoardState) => void): (() 
   window.addEventListener("board_state_updated", handleCustomEvent);
 
   let unsubscribeFirebase = () => {};
-  if (db) {
+  // En local preview, no nos conectamos a Firebase para permitir pruebas aisladas sin sobrescribir
+  if (db && (!isLocalPreview || window.location.search.includes('connect_firebase=true'))) {
     const boardRef = ref(db, "podcast_cancer/board_state");
     unsubscribeFirebase = onValue(boardRef, (snapshot) => {
       const val = snapshot.val();

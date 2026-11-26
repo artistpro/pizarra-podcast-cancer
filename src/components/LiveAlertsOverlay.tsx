@@ -21,7 +21,7 @@ const SAMPLE_GIFT_MESSAGES = [
   "Gracias por este espacio de esperanza y serenidad diaria ✨",
   "Bendiciones y fortaleza para todos en el proceso 🙏",
   "Un abrazo fraterno para toda la Comunidad Sanante 🌿",
-  "Por la salud, la vitalidad y la paz de cada familia 🤍"
+  "Por la salud, la vitalidad y la esperanza de cada familia 🤍"
 ];
 
 export const LiveAlertsOverlay: React.FC<LiveAlertsOverlayProps> = ({ state, initialAlert: _initialAlert }) => {

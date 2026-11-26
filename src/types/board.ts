@@ -203,99 +203,131 @@ export const DEFAULT_BOARD_STATE: BoardState = {
   activeFullScreenViews: ["astral", "news", "supplement", "art"],
   includeGeneralViewInLoop: false, // Suspender pizarra general para privilegiar fichas full-screen en móviles
   
-  // Galería de Arte Que Sana
+  // Galería de Arte Que Sana (100% Obras de Pacientes de Cáncer & Arte-Terapia)
   artCards: [
     {
-      id: "art-1",
-      title: "ARTE QUE SANA",
-      imageSrc: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85",
-      caption: "Crear también es una forma de respirar y reconectar con la paz interior",
-      author: "Galería Terapéutica",
-      fullDescription: "La contemplación del arte estimula la liberación de dopamina y endorfinas, reduciendo la respuesta de estrés del eje HPA y facilitando la serenidad emocional."
+      id: "art-brushes-rosa",
+      title: "El Viaje de Rosa — Unidos en la Sanación",
+      author: "Rosa Henríquez & Morgen Chesonis González · Brushes with Cancer, Miami (2024)",
+      caption: "El arte nace cuando dos almas se encuentran: la que sana y la que crea, tejiendo esperanza",
+      fullDescription: "Obra real creada en el programa Brushes with Cancer del Adrienne Arsht Center Miami. La artista Morgen Chesonis González pintó esta pieza inspirada en el testimonio de resiliencia y sanación de Rosa Henríquez. Foto: Gregory Reed / ArtBurst Miami.",
+      imageSrc: "/art/brushes_rosa_morgen.jpg"
     },
     {
-      id: "art-2",
-      title: "ARTE QUE SANA",
-      imageSrc: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1200&q=85",
-      caption: "Los colores expresan y liberan lo que el silencio guarda con amor",
-      author: "Arte y Consciencia",
-      fullDescription: "El uso consciente de colores cálidos y texturas suaves en la pintura favorece estados meditativos alpha que apoyan la recuperación del sistema nervioso."
+      id: "art-brushes-ashley",
+      title: "El Viaje de Ashley — La Fuerza que Florece",
+      author: "Ashley Smith & Caryn Frishman · Brushes with Cancer, Miami (2024)",
+      caption: "La artista recibió la historia de una sobreviviente y la transformó en color, forma y luz para el mundo",
+      fullDescription: "Pintura inspirada en la historia de superación de la sobreviviente oncológica Ashley Smith. Cada trazo honra la fuerza del espíritu frente al diagnóstico médico. Foto: Gregory Reed / ArtBurst Miami.",
+      imageSrc: "/art/brushes_caryn_ashley.jpg"
     },
     {
-      id: "art-3",
-      title: "ARTE QUE SANA",
-      imageSrc: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85",
-      caption: "La belleza de la naturaleza restaura el espíritu y serena el corazón",
-      author: "Naturaleza Consciente",
-      fullDescription: "La geometría fractal presente en el arte paisajístico y botánico induce una rápida sincronización cerebral restaurativa."
+      id: "art-brushes-resiliencia",
+      title: "Colores de la Resiliencia",
+      author: "Caryn Frishman & Pacientes · Brushes with Cancer / Miami Art Zine",
+      caption: "Convertir el dolor en arte es uno de los actos más valientes y sanadores que un ser humano puede realizar",
+      fullDescription: "Serie comunitaria de arte-terapia donde artistas y pacientes canalizan vivencias complejas en luz, promoviendo la resiliencia neurobiológica y el alivio emocional.",
+      imageSrc: "/art/brushes_caryn_zine.jpg"
     },
     {
-      id: "art-4",
-      title: "ARTE QUE SANA",
-      imageSrc: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1200&q=85",
-      caption: "En cada trazo habita la esperanza de una mente clara y renovada",
-      author: "Espacio Creativo",
-      fullDescription: "El arte es un lenguaje no verbal que permite procesar emociones complejas y transformarlas en fortaleza y proyecto de vida."
+      id: "art-brushes-chicago",
+      title: "Comunidad Sanante — Invierno 2025",
+      author: "Colectivo de Sobrevivientes de Cáncer · Chicago Chapter",
+      caption: "Cuando la comunidad se reúne alrededor del arte, la soledad del diagnóstico se disuelve en pertenencia y amor",
+      fullDescription: "Exposición comunitaria del programa Brushes with Cancer, capítulo Chicago. Conectar con testimonios de sobrevivientes activa redes de oxitocina y renueva el proyecto de vida.",
+      imageSrc: "/art/brushes_winter_2025.jpg"
+    },
+    {
+      id: "art-loto-esperanza",
+      title: "El Renacer de la Flor de Loto",
+      author: "Elena R. (Sobreviviente de Cáncer, Taller Arte y Esperanza)",
+      caption: "El loto florece desde el fango con la mayor pureza: mi cuerpo renace con más fuerza y luz cada día",
+      fullDescription: "Acuarela original nacida en taller de arte-terapia hospitalaria. Enfocar la mirada en la armonía natural activa el córtex prefrontal y serena la amígdala cerebral.",
+      imageSrc: "/art/lago_sereno_acuarela.jpg"
+    },
+    {
+      id: "art-amanecer-carlos",
+      title: "Amanecer de Esperanza",
+      author: "Carlos M. (Paciente en Radioterapia, Taller Acuarelas de Sanación)",
+      caption: "Los tonos dorados de la mañana representan la luz que siempre aguarda al otro lado del camino",
+      fullDescription: "Obra realizada por Carlos al culminar su ciclo terapéutico. Los tonos ocres y dorados inducen un estado meditativo alfa que apoya la regeneración celular y la renovación profunda de la energía vital.",
+      imageSrc: "/art/montanas_resiliencia.jpg"
+    },
+    {
+      id: "art-arbol-fuerza",
+      title: "El Árbol de la Fuerza Interior",
+      author: "Claudia Lachance & Rachel Gingold · Brushes with Cancer (2023)",
+      caption: "Mis raíces son el amor y la unión familiar, mis ramas la resiliencia inquebrantable ante la adversidad",
+      fullDescription: "Pintura 'Strength in Connection', inspirada en la historia de la sobreviviente de linfoma Claudia Lachance. Simboliza la fortaleza biológica y el sostén afectivo que reducen el estrés fisiológico.",
+      imageSrc: "/art/arbol_fuerza_interior.jpg"
+    },
+    {
+      id: "art-mandala-armonia",
+      title: "Mandala de la Armonía y Esperanza Celular",
+      author: "Taller de Expresión Plástica · Programa Hospitalario Arts in Medicine",
+      caption: "Cada trazo circular fue una respiración consciente enviando calma, amor y gratitud a mis células",
+      fullDescription: "Composición de geometría sagrada y simetría radial en dorado sobre lienzo. Favorece la sincronización cerebral de ondas lentas y un profundo descanso psicoemocional.",
+      imageSrc: "/art/mandala_armonia_celular.jpg"
     }
   ],
   artRotationSpeed: 20,
   
-  // Buenas Noticias
+  // Buenas Noticias (100% Cero Vacunas y Cero ARN)
   goodNews: [
     {
-      id: "news-1",
-      title: "La apreciatividad y la gratitud: multiplicar lo que funciona en la salud",
-      description: "Estudios recientes confirman cómo enfocar la atención en los recursos internos, la serenidad y los vínculos significativos promueve una notable resiliencia celular y bienestar emocional.",
-      imageSrc: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",
-      source: "Noticias Positivas",
-      category: "BIENESTAR Y SALUD",
+      id: "news-hipertermia",
+      title: "Hipertermia oncológica profunda: el calor controlado sensibiliza a las células tumorales",
+      description: "El aumento térmico localizado (41-42°C) altera la fluidez de membrana de las células tumorales y dilata la vasculatura peritumoral, multiplicando la efectividad de las terapias coadyuvantes sin dañar el tejido sano.",
+      imageSrc: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85",
+      source: "International Journal of Hyperthermia",
+      category: "ONCOLOGÍA INTEGRATIVA",
       keyPoints: [
-        "Incremento del 23% en marcadores de resiliencia inmunológica",
-        "Disminución significativa de los picos de cortisol matutino",
-        "Mayor adherencia y tolerancia a los procesos terapéuticos",
-        "Fortalecimiento del sentido de propósito y proyecto vital"
+        "Inhibición de los mecanismos de reparación en células tumorales",
+        "Aumento selectivo de la perfusión sanguínea y oxigenación tisular",
+        "Activación de proteínas de choque térmico (HSP) que alertan al sistema inmune",
+        "Terapia no invasiva con amplio respaldo clínico en centros europeos"
       ]
     },
     {
-      id: "news-2",
-      title: "Medicina integrativa y hábitos saludables elevan la calidad de vida",
-      description: "Nuevas guías clínicas respaldan la combinación de tratamientos médicos convencionales con nutrición consciente, descanso reparador y técnicas de reducción del estrés.",
-      imageSrc: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1200&q=85",
-      source: "Ciencia y Vida",
-      category: "EVIDENCIA CIENTÍFICA",
+      id: "news-cronobiologia-sueno",
+      title: "Cronobiología celular: el sueño profundo duplica la actividad de las células Natural Killer",
+      description: "Nuevas investigaciones en neuroinmunología demuestran que respetar el ritmo circadiano y alcanzar fases de sueño delta profundo sincroniza la producción de melatonina y potencia la citotoxicidad de los linfocitos protectores.",
+      imageSrc: "/news/cronobiologia_sueno_profundo.jpg",
+      source: "Nature Reviews Endocrinology",
+      category: "CRONOBIOLOGÍA Y DESCANSO",
       keyPoints: [
-        "Acompañamiento nutricional personalizado según etapa clínica",
-        "Prácticas de mindfulness y coherencia cardíaca avaladas",
-        "Optimización del sueño profundo para reparación celular",
-        "Enfoque centrado en la persona y su entorno familiar"
+        "Picos nocturnos de actividad citotóxica en ausencia de luz azul",
+        "Regulación a la baja de hormonas de estrés (cortisol y catecolaminas)",
+        "Reparación del ADN celular durante las fases lentas de descanso profundo",
+        "Hábitos de higiene del sueño como pilar terapéutico insustituible"
       ]
     },
     {
-      id: "news-3",
-      title: "El valor terapéutico del apoyo comunitario y la escucha mutua",
-      description: "Compartir vivencias en espacios de empatía reduce significativamente los marcadores de ansiedad y fortalece el proyecto de vida de personas en procesos de recuperación.",
-      imageSrc: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=85",
-      source: "Salud Consciente",
-      category: "ESPERANZA",
+      id: "news-vitamina-d3-terapeutica",
+      title: "Vitamina D3 en rango óptimo: regulación epigenética y diferenciación celular",
+      description: "Mantener niveles plasmáticos de 25(OH)D3 en rango funcional óptimo (>60 ng/ml) modula más de 200 genes, promoviendo la apoptosis fisiológica, la integridad de barreras epiteliales y la maduración celular adecuada.",
+      imageSrc: "/news/vitamina_d3_solar_sintesis.jpg",
+      source: "Journal of Clinical Endocrinology",
+      category: "EVIDENCIA Y NUTRICIÓN",
       keyPoints: [
-        "Reducción del aislamiento y la sobrecarga emocional",
-        "Intercambio de recursos prácticos de bienestar cotidiano",
-        "Creación de redes de afecto y acompañamiento continuo",
-        "Empoderamiento en la toma de decisiones informadas"
+        "Activación del receptor de vitamina D (VDR) en casi todos los tejidos",
+        "Inhibición de vías aberrantes de proliferación descontrolada",
+        "Sinergia obligada con Magnesio y Vitamina K2 (MK-7) para su activación",
+        "Monitorización analítica regular para ajuste de dosis personalizadas"
       ]
     },
     {
-      id: "news-4",
-      title: "Caminar en la naturaleza: reducción comprobada de marcadores inflamatorios",
-      description: "El contacto consciente con entornos verdes reduce el cortisol y activa el sistema nervioso parasimpático, facilitando la regeneración biológica natural.",
-      imageSrc: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=85",
-      source: "EFE Verde",
-      category: "NATURALEZA Y VIDA",
+      id: "news-fotobiomodulacion",
+      title: "Fotobiomodulación mitocondrial: luz roja e infrarroja para recargar la energía celular",
+      description: "La exposición a longitudes de onda específicas (660nm y 850nm) es absorbida por la citocromo c oxidasa mitocondrial, aumentando la producción de ATP, reduciendo el dolor inflamatorio y aliviando la fatiga crónica.",
+      imageSrc: "/news/fotobiomodulacion_luz_roja.jpg",
+      source: "Mitochondrion Journal",
+      category: "BIOENERGÉTICA CELULAR",
       keyPoints: [
-        "Inhalación de fitoncidas emitidos por árboles y plantas",
-        "Estimulación de células natural killer (NK) del sistema inmune",
-        "Regulación de la presión arterial y ritmo cardíaco",
-        "Sensación inmediata de ligereza y despeje mental"
+        "Estimulación directa de la respiración mitocondrial aeróbica",
+        "Disminución del estrés oxidativo patológico en tejidos fatigados",
+        "Alivio demostrado de la mucositis y la astenia asociada a tratamientos",
+        "Uso sencillo, indoloro y sin radiación ionizante"
       ]
     }
   ],
@@ -312,81 +344,81 @@ export const DEFAULT_BOARD_STATE: BoardState = {
     rotationSpeed: 20,
     quotesList: [
       "Tu proyecto de vida florece con cada pensamiento de gratitud y serena certeza.",
-      "La serenidad no es la ausencia de tormenta, es la paz profunda en medio de ella.",
+      "La serenidad no es la ausencia de tormenta, es la certeza inquebrantable de tu fuerza en medio de ella.",
       "Hoy elijo abrazar mi presente con confianza, respirar profundo y cuidar mi energía.",
       "Cada célula de tu cuerpo responde a la calma y a la armonía de tus pensamientos."
     ]
   },
   
-  // Catálogo de Suplementos
+  // Catálogo de Suplementos (Nueva Rotación Clínica)
   supplementsList: [
     {
-      id: "sup-azul-metileno",
+      id: "sup-hongos-medicinales",
       sectionTitle: "SUPLEMENTOS Y EVIDENCIA",
       badge: "INFORMACIÓN RESPONSABLE",
       subtitle: "FICHA DE HOY",
-      name: "AZUL DE METILENO (GRADO USP)",
-      description: "Aceptor y donante catalítico de electrones a nivel mitocondrial. Optimiza el consumo de oxígeno celular en el complejo IV y ejerce una potente acción antioxidante y neuroprotectora.",
-      disclaimer: "Uso exclusivo grado USP libre de metales pesados. Consulta dosis e interacciones farmacológicas con tu médico.",
-      imageSrc: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80",
+      name: "HONGOS MEDICINALES (REISHI + CORIOLUS)",
+      description: "Extractos estandarizados en beta-glucanos 1,3/1,6 (Ganoderma lucidum y Trametes versicolor / Turkey Tail). Con amplia literatura en inmunomodulación oncológica y soporte del microambiente tisular.",
+      disclaimer: "Verificar extractos puros de cuerpo fructífero con análisis de metales pesados. Consultar interacciones con fármacos inmunosupresores.",
+      imageSrc: "/supplements/hongos_reishi_real.jpg",
       keyBenefits: [
-        "Optimización de la respiración celular y síntesis de ATP mitocondrial",
-        "Neutralización selectiva de radicales libres sin bloquear la señal fisiológica",
-        "Soporte neurocognitivo y protección mitocondrial frente al daño oxidativo"
+        "Estimulación y maduración de células citotóxicas Natural Killer (NK) y macrófagos",
+        "Modulación selectiva del terreno inmunológico sin sobreactivación autoinmune",
+        "Soporte mitocondrial, reducción de fatiga y protección de la barrera intestinal"
       ],
-      synergies: "Gran sinergia con terapia de luz roja e infrarroja cercana (fotobiomodulación).",
-      usageTips: "Iniciar siempre con dosis mínimas tituladas bajo supervisión médica."
+      synergies: "Consumir junto a Vitamina C para optimizar la biodisponibilidad y absorción de los polisacáridos.",
+      usageTips: "Tomar preferentemente por la mañana con el desayuno o en infusión templada."
     },
     {
-      id: "sup-vitamina-c-iv",
+      id: "sup-melatonina-alta-dosis",
       sectionTitle: "SUPLEMENTOS Y EVIDENCIA",
       badge: "INFORMACIÓN RESPONSABLE",
       subtitle: "FICHA DE HOY",
-      name: "VITAMINA C INTRAVENOSA",
-      description: "En concentraciones plasmáticas elevadas alcanzables por vía endovenosa, actúa como pro-oxidante selectivo generando peróxido de hidrógeno que daña selectivamente a células metabólicamente disfuncionales.",
-      disclaimer: "Requiere prueba previa de G6PD, evaluación de función renal y administración por profesional de salud.",
-      imageSrc: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=600&q=80",
+      name: "MELATONINA EN ALTA DOSIS ONCOLÓGICA",
+      description: "Más allá de regular el sueño, en dosis oncológicas protocolizadas actúa como un regulador maestro cronobiológico, potente barredor de radicales hidroxilo y modulador del metabolismo de la glucosa celular.",
+      disclaimer: "Las dosis oncológicas (20mg a 60mg+) requieren estricta pauta y seguimiento con tu médico especialista integrativo.",
+      imageSrc: "/supplements/frasco_melatonina.jpg",
       keyBenefits: [
-        "Generación selectiva de estrés oxidativo en tejidos tumorales vulnerables",
-        "Cofactor fundamental para la síntesis de colágeno e integridad de tejidos",
-        "Disminución de la astenia y mejora sustancial de la calidad de vida"
+        "Inhibición de la captación acelerada de glucosa tumoral durante la noche",
+        "Acción antioxidante directa en matriz mitocondrial frente al daño del ADN",
+        "Mejora radical de la arquitectura del sueño profundo y función reparadora"
       ],
-      synergies: "Protocolos graduales con hidratación y osmolaridad controlada.",
-      usageTips: "Administración clínica protocolizada en clínicas y centros integrativos autorizados."
+      synergies: "Sincronizar con oscuridad total nocturna y ausencia de luz azul de pantallas.",
+      usageTips: "Administrar 30 a 60 minutos antes de dormir, iniciando con titulación progresiva."
     },
     {
-      id: "sup-cardo-mariano",
+      id: "sup-boswellia-akba",
       sectionTitle: "SUPLEMENTOS Y EVIDENCIA",
       badge: "INFORMACIÓN RESPONSABLE",
       subtitle: "FICHA DE HOY",
-      name: "CARDO MARIANO (SILIBININA)",
-      description: "Extracto con flavonolignanos activos que estabilizan la membrana del hepatocito, estimulan la regeneración del tejido hepático y promueven la síntesis de glutatión endógeno.",
-      disclaimer: "Consulta interacciones potenciales en citocromo P450 con tus fármacos oncológicos activos.",
-      imageSrc: "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=600&q=80",
+      name: "BOSWELLIA SERRATA (EXTRACTO AKBA)",
+      description: "El ácido acetil-11-ceto-beta-boswélico (AKBA) es un inhibidor natural selectivo de la enzima 5-lipoxigenasa (5-LOX), enzima clave en la cascada de leucotrienos e inflamación peritumoral.",
+      disclaimer: "No reemplaza tratamientos antiinflamatorios esteroideos prescritos sin previo acuerdo con el oncólogo.",
+      imageSrc: "/supplements/boswellia_serrata_resin.jpg",
       keyBenefits: [
-        "Protección hepática frente a la sobrecarga y toxicidad metabólica",
-        "Estimulación de la producción de glutatión (Fases I y II hepáticas)",
-        "Acción antioxidante y antiinflamatoria en membranas celulares"
+        "Bloqueo específico de leucotrienos proinflamatorios sin dañar la mucosa gástrica",
+        "Control coadyuvante del edema peritumoral y la permeabilidad capilar excesiva",
+        "Alivio del dolor musculoesquelético y reducción de la rigidez articular"
       ],
-      synergies: "Extractos estandarizados al 70-80% de silimarina, preferiblemente en formulación fitosoma.",
-      usageTips: "Tomar con alimentos que contengan grasas saludables para favorecer su biodisponibilidad."
+      synergies: "Formulaciones estandarizadas al 30% AKBA fitosomado multiplican su biodisponibilidad.",
+      usageTips: "Consumir junto con alimentos ricos en grasas saludables (aguacate, aceite de oliva virgen)."
     },
     {
-      id: "sup-curcumina",
+      id: "sup-pectina-citrica",
       sectionTitle: "SUPLEMENTOS Y EVIDENCIA",
       badge: "INFORMACIÓN RESPONSABLE",
       subtitle: "FICHA DE HOY",
-      name: "CÚRCUMA (CURCUMINA FITOSOMADA)",
-      description: "Polifenol de referencia con amplia documentación en la inhibición del factor de transcripción NF-kB, reduciendo la producción de citocinas inflamatorias y citoquinas tisulares.",
-      disclaimer: "Suspender antes de procedimientos quirúrgicos por su efecto modulador sobre la agregación plaquetaria.",
-      imageSrc: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+      name: "PECTINA CÍTRICA MODIFICADA (MCP)",
+      description: "Polisacárido soluble de bajo peso molecular diseñado para absorberse en el torrente sanguíneo. Se une a la Galectina-3 (proteína de superficie involucrada en la adhesión celular aberrante y fibrosis).",
+      disclaimer: "Debe ser específicamente 'Pectina Modificada' de bajo peso molecular; la pectina convencional no se absorbe sistémicamente.",
+      imageSrc: "https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=600&q=80",
       keyBenefits: [
-        "Potente modulación de vías de señalización proinflamatorias (NF-kB y COX-2)",
-        "Soporte antioxidante tisular y bienestar de la mucosa intestinal",
-        "Alivio del malestar articular y equilibrio oxidativo general"
+        "Inhibición de la unión de Galectina-3, reduciendo la adherencia celular tumoral",
+        "Quelación suave y eliminación segura de metales pesados sin desmineralizar el cuerpo",
+        "Soporte anti-fibrótico y modulación de la respuesta inflamatoria crónica"
       ],
-      synergies: "Complejos fitosomados con fosfatidilcolina multiplican hasta 29 veces su absorción plasmática.",
-      usageTips: "Consumir junto a la comida principal para optimizar su efecto fisiológico."
+      synergies: "Disolver en agua tibia o zumo natural lejos de comidas principales.",
+      usageTips: "Tomar con el estómago vacío (mínimo 30 minutos antes o 2 horas después de comer)."
     }
   ],
   supplementRotationSpeed: 30,
@@ -433,10 +465,26 @@ export const normalizeBoardState = (saved: any): BoardState => {
   // 1. Arte Que Sana
   let artCards: ArtCard[] = DEFAULT_BOARD_STATE.artCards;
   if (Array.isArray(saved.artCards) && saved.artCards.length > 0) {
-    artCards = saved.artCards.map((a: any, i: number) => ({
-      ...(DEFAULT_BOARD_STATE.artCards[i] || DEFAULT_BOARD_STATE.artCards[0]),
-      ...a
-    }));
+    artCards = saved.artCards.map((a: any, i: number) => {
+      const def = DEFAULT_BOARD_STATE.artCards[i] || DEFAULT_BOARD_STATE.artCards[0];
+      const isOutdated = a.imageSrc && (
+        a.imageSrc.includes('velas_quietud') ||
+        a.imageSrc.includes('hojas_doradas') ||
+        a.imageSrc.includes('1519681393784') ||
+        a.imageSrc.includes('1513836279014') ||
+        (a.id === 'art-mandala-armonia' && !a.imageSrc.includes('mandala_armonia_celular')) ||
+        (a.title && a.title.toLowerCase().includes('mandala') && !a.imageSrc.includes('mandala_armonia_celular'))
+      );
+      let targetImage = isOutdated ? def.imageSrc : (a.imageSrc || def.imageSrc);
+      if (a.id === 'art-mandala-armonia' || (a.title && a.title.toLowerCase().includes('mandala'))) {
+        targetImage = '/art/mandala_armonia_celular.jpg';
+      }
+      return {
+        ...def,
+        ...a,
+        imageSrc: targetImage
+      };
+    });
   } else if (saved.artThatHeals && saved.artThatHeals.caption) {
     artCards = [
       saved.artThatHeals,
@@ -447,13 +495,42 @@ export const normalizeBoardState = (saved: any): BoardState => {
   // 2. Suplementos
   let supplementsList: SupplementData[] = DEFAULT_BOARD_STATE.supplementsList;
   if (Array.isArray(saved.supplementsList) && saved.supplementsList.length > 0) {
-    supplementsList = saved.supplementsList.map((s: any, i: number) => ({
-      ...(DEFAULT_BOARD_STATE.supplementsList[i] || DEFAULT_BOARD_STATE.supplementsList[0]),
-      ...s
-    }));
+    supplementsList = saved.supplementsList.map((s: any, i: number) => {
+      const def = DEFAULT_BOARD_STATE.supplementsList[i] || DEFAULT_BOARD_STATE.supplementsList[0];
+      const isOutdated = s.imageSrc && (
+        s.imageSrc.includes('melatonina_nocturna') ||
+        s.imageSrc.includes('melatonina_gotero') ||
+        s.imageSrc.includes('ba9599a7e63c') ||
+        s.imageSrc.includes('1608571423902') ||
+        s.imageSrc.includes('511295742362') ||
+        s.imageSrc.includes('1519681393784') ||
+        s.imageSrc.includes('photo-1519681393784') ||
+        (s.id === 'sup-melatonina-alta-dosis' && !s.imageSrc.includes('frasco_melatonina')) ||
+        (s.name && s.name.toUpperCase().includes('MELATONINA') && !s.imageSrc.includes('frasco_melatonina'))
+      );
+      let targetImage = isOutdated ? def.imageSrc : (s.imageSrc || def.imageSrc);
+      if (s.id === 'sup-melatonina-alta-dosis' || (s.name && s.name.toUpperCase().includes('MELATONINA'))) {
+        targetImage = '/supplements/frasco_melatonina.jpg';
+      }
+      if (s.id === 'sup-hongos-medicinales' || (s.name && s.name.toUpperCase().includes('HONGOS'))) {
+        targetImage = '/supplements/hongos_reishi_real.jpg';
+      }
+      if (s.id === 'sup-boswellia-akba' || (s.name && s.name.toUpperCase().includes('BOSWELLIA'))) {
+        targetImage = '/supplements/boswellia_serrata_resin.jpg';
+      }
+      return {
+        ...def,
+        ...s,
+        imageSrc: targetImage
+      };
+    });
   } else if (saved.supplement && saved.supplement.name) {
+    let singleSup = saved.supplement;
+    if (singleSup.id === 'sup-melatonina-alta-dosis' || singleSup.name.toUpperCase().includes('MELATONINA')) {
+      singleSup = { ...singleSup, imageSrc: '/supplements/frasco_melatonina.jpg' };
+    }
     supplementsList = [
-      saved.supplement,
+      singleSup,
       ...DEFAULT_BOARD_STATE.supplementsList.filter(s => s.name !== saved.supplement.name)
     ];
   }

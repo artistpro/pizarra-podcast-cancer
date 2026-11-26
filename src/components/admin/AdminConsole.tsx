@@ -27,7 +27,7 @@ const ART_PRESETS: ArtCard[] = [
   {
     title: "ARTE QUE SANA",
     imageSrc: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85",
-    caption: "Crear también es una forma de respirar y reconectar con la paz interior",
+    caption: "Crear también es una forma de respirar y reconectar con tu fuerza y esperanza interior",
     author: "Galería Terapéutica",
     fullDescription: "La contemplación del arte estimula la liberación de dopamina y endorfinas, reduciendo la respuesta de estrés del eje HPA y facilitando la serenidad emocional."
   },
@@ -306,7 +306,7 @@ export const AdminConsole: React.FC = () => {
   };
 
   const addAstralQuote = () => {
-    const quotes = [...(state.astralCard.quotesList || []), "Nueva afirmación de paz y proyecto de vida"];
+    const quotes = [...(state.astralCard.quotesList || []), "Nueva afirmación de esperanza y proyecto de vida"];
     setState({
       ...state,
       astralCard: { ...state.astralCard, quotesList: quotes }

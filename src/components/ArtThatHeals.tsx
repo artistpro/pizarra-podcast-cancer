@@ -189,7 +189,7 @@ export const ArtThatHeals: React.FC<ArtThatHealsProps> = ({
           WebkitBoxOrient: 'vertical',
           overflow: 'hidden'
         }}>
-          "{currentItem?.caption || currentItem?.fullDescription || "Crear también es una forma de respirar y reconectar con la paz interior"}"
+          "{currentItem?.caption || currentItem?.fullDescription || "Crear también es una forma de respirar y reconectar con tu fuerza y esperanza interior"}"
         </p>
 
         {/* Píldora de Calma y Respiración en la Base */}

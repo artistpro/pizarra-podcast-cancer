@@ -16,7 +16,7 @@ export const FullScreenArt: React.FC<FullScreenArtProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isFading, setIsFading] = useState<boolean>(false);
-  const [breathPhase, setBreathPhase] = useState<'inhala' | 'retiene' | 'exhala' | 'paz'>('inhala');
+  const [breathPhase, setBreathPhase] = useState<'inhala' | 'retiene' | 'exhala' | 'renueva'>('inhala');
 
   useEffect(() => {
     if (!cards || cards.length <= 1) return;
@@ -44,7 +44,7 @@ export const FullScreenArt: React.FC<FullScreenArtProps> = ({
 
   // Ciclo de respiración consciente 4x4 (4s cada fase)
   useEffect(() => {
-    const phases: Array<'inhala' | 'retiene' | 'exhala' | 'paz'> = ['inhala', 'retiene', 'exhala', 'paz'];
+    const phases: Array<'inhala' | 'retiene' | 'exhala' | 'renueva'> = ['inhala', 'retiene', 'exhala', 'renueva'];
     let idx = 0;
     const interval = setInterval(() => {
       idx = (idx + 1) % phases.length;
@@ -62,10 +62,10 @@ export const FullScreenArt: React.FC<FullScreenArtProps> = ({
     inhala: { text: "INHALA PROFUNDO (4s)", sub: "Llénate de calma, oxígeno y serenidad interior", scale: 1.25, color: '#6ee7b7' },
     retiene: { text: "RETÉN EL AIRE (4s)", sub: "Siente la quietud y plenitud en tu centro", scale: 1.25, color: '#fef08a' },
     exhala: { text: "EXHALA DESPACIO (4s)", sub: "Suelta toda tensión, dolor y preocupación", scale: 0.85, color: '#93c5fd' },
-    paz: { text: "PAZ Y GRATITUD (4s)", sub: "Descansa en tu fuerza vital y esperanza", scale: 0.85, color: '#d4af37' }
+    renueva: { text: "ESPERANZA Y RENOVACIÓN (4s)", sub: "Siente tu fuerza vital y la capacidad innata de sanar", scale: 0.85, color: '#d4af37' }
   };
 
-  const currentBreath = breathLabels[breathPhase];
+  const currentBreath = breathLabels[breathPhase] || breathLabels.inhala;
 
   return (
     <div style={{

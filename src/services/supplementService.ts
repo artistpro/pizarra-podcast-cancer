@@ -336,7 +336,7 @@ export const MASTER_SUPPLEMENTS_BANK: SupplementData[] = [
     name: "MELATONINA EN ALTA DOSIS",
     description: "Molécula antiquísima producida por todas las mitocondrias. A dosis oncológicas actúa como potente depurador de radicales libres, inductor de apoptosis y modulador epigenético.",
     disclaimer: "Titular gradualmente bajo supervisión médica especializada en medicina integrativa.",
-    imageSrc: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&h=675&q=85",
+    imageSrc: "/supplements/frasco_melatonina.jpg",
     keyBenefits: [
       "Barrido selectivo de radicales hidroxilo dentro de las crestas mitocondriales",
       "Sincronización del reloj biológico circadiano y facilitación de sueño REM profundo",

@@ -24,10 +24,10 @@ export const COMMUNITY_ART_BANK: ArtCard[] = [
   {
     id: "com-art-3",
     title: "El Árbol de la Fuerza Interior",
-    author: "Sofía V. (Iniciativa Brushes with Cancer)",
-    caption: "Mis raíces son el amor de mi familia, mis ramas la fe inquebrantable, y cada hoja un día ganado",
-    fullDescription: "Esta obra nació en un taller de arte-terapia para pacientes. Visualizar raíces profundas y ramas protectoras ancla en el cerebro una sensación biológica de seguridad que reduce el cortisol.",
-    imageSrc: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=85"
+    author: "Claudia Lachance & Rachel Gingold · Brushes with Cancer (2023)",
+    caption: "Mis raíces son el amor y la unión familiar, mis ramas la resiliencia inquebrantable ante la adversidad",
+    fullDescription: "Pintura al óleo 'Strength in Connection', inspirada en la historia de la sobreviviente de linfoma Claudia Lachance. Simboliza la fortaleza biológica y el sostén afectivo que reducen el estrés fisiológico.",
+    imageSrc: "/art/arbol_fuerza_interior.jpg"
   },
   {
     id: "com-art-4",
@@ -39,11 +39,11 @@ export const COMMUNITY_ART_BANK: ArtCard[] = [
   },
   {
     id: "com-art-5",
-    title: "Mandala de la Paz Celular",
+    title: "Mandala de la Armonía y Esperanza Celular",
     author: "Taller de Arte-Terapia (Programa Arts in Medicine)",
     caption: "Cada trazo circular fue una respiración consciente enviando calma, amor y gratitud a mis células",
     fullDescription: "La geometría sagrada y la simetría radial de los mandalas inducen ondas cerebrales alfa y theta, facilitando la sincronización interhemisférica y un descanso muscular profundo.",
-    imageSrc: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=85"
+    imageSrc: "/art/mandala_armonia_celular.jpg"
   },
   {
     id: "com-art-6",
@@ -162,7 +162,7 @@ export const COMMUNITY_ART_BANK: ArtCard[] = [
     title: "Semillas de Luz y Fortaleza",
     author: "Comunidad de Arte y Bienestar Pleno",
     caption: "Llevas dentro de ti una fuerza biológica y espiritual infinita lista para florecer en cada amanecer",
-    fullDescription: "El reconocimiento de los propios recursos internos de sanación es un pilar fundamental en oncología integrativa, potenciando la resiliencia y la paz mental.",
+    fullDescription: "El reconocimiento de los propios recursos internos de sanación es un pilar fundamental en oncología integrativa, potenciando la resiliencia, la fuerza vital y la esperanza activa.",
     imageSrc: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=85"
   }
 ];
@@ -201,7 +201,7 @@ export const MASTERS_ART_BANK: ArtCard[] = [
     id: "mas-art-4",
     title: "Ramas de Olivo Bajo el Sol",
     author: "Vincent van Gogh (Saint-Rémy, 1889) · Met Museum",
-    caption: "El olivo es símbolo milenario de paz, sanación y resistencia honorable ante el tiempo",
+    caption: "El olivo es símbolo milenario de longevidad, sanación y resistencia honorable ante el tiempo",
     fullDescription: "Van Gogh encontró en los olivares un refugio sagrado de consuelo. Los tonos plateados y ocres reconfortan la mente y evocan nutrición mediterránea.",
     imageSrc: "/art/vangogh_olivos.jpg"
   },
@@ -209,8 +209,8 @@ export const MASTERS_ART_BANK: ArtCard[] = [
     id: "mas-art-5",
     title: "Campo de Trigo con Cipreses",
     author: "Vincent van Gogh (Saint-Rémy, 1889) · Met Museum",
-    caption: "El trigo dorado que mece la brisa susurra paz: confía en el ritmo sabio de la naturaleza",
-    fullDescription: "Este óleo refleja paz campestre y abundancia. El movimiento rítmico del trigo acompasa la respiración lenta y restaura la calma interior.",
+    caption: "El trigo dorado que mece la brisa susurra vida: confía en el ritmo sabio de la naturaleza",
+    fullDescription: "Este óleo refleja serenidad campestre y abundancia. El movimiento rítmico del trigo acompasa la respiración profunda y despierta la esperanza interior.",
     imageSrc: "/art/vangogh_trigo.jpg"
   },
   {
@@ -251,32 +251,18 @@ function getDayOfYear(date: Date = new Date()): number {
 
 /**
  * Genera la galería diaria activa de 8 obras:
- * - 4 de la Comunidad de Sanantes y Arte-Terapia
- * - 4 de Grandes Maestros del Impresionismo y Luz
+ * - 100% Obras creadas por Pacientes y Sobrevivientes en Tratamientos para el Cáncer (Arte-Terapia)
  * 
- * Desplaza 2 obras por banco cada 24 horas (4 renovadas diariamente, 4 conservadas).
+ * Desplaza 2 obras por día para renovación continua sin repetición inmediata.
  */
 export function getDailyArtGallery(dayNum?: number): ArtCard[] {
   const day = dayNum ?? getDayOfYear();
   const cLen = COMMUNITY_ART_BANK.length;
-  const mLen = MASTERS_ART_BANK.length;
-
   const cOffset = (day * 2) % cLen;
-  const mOffset = (day * 2) % mLen;
 
-  const selectedCommunity: ArtCard[] = [];
-  const selectedMasters: ArtCard[] = [];
-
-  for (let i = 0; i < 4; i++) {
-    selectedCommunity.push(COMMUNITY_ART_BANK[(cOffset + i) % cLen]);
-    selectedMasters.push(MASTERS_ART_BANK[(mOffset + i) % mLen]);
-  }
-
-  // Entrelazar armónicamente: Comunidad, Maestro, Comunidad, Maestro...
   const gallery: ArtCard[] = [];
-  for (let i = 0; i < 4; i++) {
-    gallery.push(selectedCommunity[i]);
-    gallery.push(selectedMasters[i]);
+  for (let i = 0; i < 8; i++) {
+    gallery.push(COMMUNITY_ART_BANK[(cOffset + i) % cLen]);
   }
 
   return gallery;
